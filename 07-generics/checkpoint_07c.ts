@@ -23,14 +23,17 @@
 //   Source<Dog> fits where Source<Animal> is expected (not the reverse)
 //   Sink<Animal> fits where Sink<Dog> is expected   (not the reverse)
 // Trap: one way of writing `write` quietly makes Sink bivariant.
-export type Source<T> = unknown;
-export type Sink<T> = unknown;
+export type Source<out T> = { read: () => T };
+export type Sink<in T> = { write: (value: T) => void };
 
 // mapSource(source, fn): a Source of fn's results. It must be LAZY:
 // nothing is read until someone calls .read() on the result.
 //   mapSource(numbers, n => `#${n}`) -> Source<string>
-export function mapSource(source: any, fn: any): any {
-  throw new Error('TODO: implement mapSource');
+export function mapSource<A, B> (
+  source: Source<A>,
+  fn: (item: A) => B,
+): Source<B> {
+  return { read: () => fn(source.read()) };
 }
 
 // contramapSink(sink, fn): adapt a sink to accept a DIFFERENT input
@@ -38,7 +41,7 @@ export function mapSource(source: any, fn: any): any {
 //   contramapSink(stringSink, (d: Dog) => d.name) -> Sink<Dog>
 // Ask yourself: which way does fn point, and why is it the reverse of
 // mapSource?
-export function contramapSink(sink: any, fn: any): any {
+export function contramapSink (sink: any, fn: any): any {
   throw new Error('TODO: implement contramapSink');
 }
 
@@ -51,7 +54,7 @@ export function contramapSink(sink: any, fn: any): any {
 //   construct(Point, 1, 'two') -> compile error
 //   construct(Empty)           -> Empty
 // Hint: you need TWO type parameters. One of them is a tuple.
-export function construct(Ctor: any, ...args: any[]): any {
+export function construct (Ctor: any, ...args: any[]): any {
   throw new Error('TODO: implement construct');
 }
 
@@ -66,7 +69,7 @@ export function construct(Ctor: any, ...args: any[]): any {
 //     -> { readonly env: 'prod'; readonly port: 8080;
 //          readonly tags: readonly ['a', 'b'] }
 // Only objects are accepted: defineConfig('prod') is a compile error.
-export function defineConfig(config: any): any {
+export function defineConfig (config: any): any {
   throw new Error('TODO: implement defineConfig');
 }
 
@@ -79,14 +82,14 @@ export type Tree<T> = unknown;
 // mapTree(tree, fn): same shape, every value transformed. fn also gets
 // the node's depth (root = 0). Don't mutate the input tree.
 //   mapTree(numberTree, (n, depth) => ...) -> Tree<string>
-export function mapTree(tree: any, fn: any): any {
+export function mapTree (tree: any, fn: any): any {
   throw new Error('TODO: implement mapTree');
 }
 
 // flattenTree(tree): every value, depth-first, parent before children.
 //   1 ─┬─ 2 ── 4
 //      └─ 3          -> [1, 2, 4, 3]
-export function flattenTree(tree: any): any {
+export function flattenTree (tree: any): any {
   throw new Error('TODO: implement flattenTree');
 }
 
@@ -108,19 +111,19 @@ export function flattenTree(tree: any): any {
 // result look like, given it has no keys yet? And how does register()
 // describe "the old keys PLUS this one"?
 export class Registry<S> {
-  static create(): any {
+  static create (): any {
     throw new Error('TODO: implement create');
   }
 
-  register(key: any, value: any): any {
+  register (key: any, value: any): any {
     throw new Error('TODO: implement register');
   }
 
-  get(key: any): any {
+  get (key: any): any {
     throw new Error('TODO: implement get');
   }
 
-  keys(): any {
+  keys (): any {
     throw new Error('TODO: implement keys');
   }
 }
