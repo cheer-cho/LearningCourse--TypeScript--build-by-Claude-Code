@@ -61,8 +61,14 @@ export function contramapSink<A, B>(
 //   construct(Point, 1, 'two') -> compile error
 //   construct(Empty)           -> Empty
 // Hint: you need TWO type parameters. One of them is a tuple.
-export function construct (Ctor: any, ...args: any[]): any {
-  throw new Error('TODO: implement construct');
+export function construct<
+  TInstance,
+  TArgs extends unknown[]
+>(
+  Ctor: new (...args: TArgs) => TInstance,
+  ...args: TArgs
+): TInstance {
+  return new Ctor(...args);
 }
 
 // ── Part 3 · const type parameters ──────────────────────────────────
