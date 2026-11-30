@@ -121,3 +121,4 @@ with a caption, a comparison table, and gotchas.
 | 07 | `07-generics/cp__callback-key.md` | key name (`K extends keyof T`) vs key function (`(item: T) => K`); constrain the return |
 | 07 | `07-generics/cp__guard-overload.md` | overloads that react to a type guard: `item is S` overload first, plain `boolean` second |
 | 07 | `07-generics/cp__static-factory.md` | static factory on a generic class: statics can't see `T` (TS2302), declare `<U>`, return `new` |
+| 07 | `07-generics/cp__source-sink.md` | what Source/Sink are (tap vs drain), real examples, why `{ read }` beats a plain value, where mapSource/contramapSink fit |
