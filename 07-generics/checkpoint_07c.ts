@@ -90,20 +90,36 @@ export function defineConfig<const T extends Record<string, unknown>>(config: T)
 // Lesson: "Recursive generic types".
 //
 // Tree<T>: { value: T; children: Tree<T>[] }
-export type Tree<T> = unknown;
+export type Tree<T> = {
+  value: T;
+  children: Tree<T>[];
+};
 
 // mapTree(tree, fn): same shape, every value transformed. fn also gets
 // the node's depth (root = 0). Don't mutate the input tree.
 //   mapTree(numberTree, (n, depth) => ...) -> Tree<string>
-export function mapTree(tree: any, fn: any): any {
-  throw new Error('TODO: implement mapTree');
+export function mapTree<A, B>(
+  tree: Tree<A>,
+  fn: (item: A, depth: number) => B,
+  depth = 0
+): Tree<B> {
+  const out: Tree<B> = {
+    value: fn(tree.value, depth),
+    children: tree.children.map((child) => mapTree(child, fn, depth + 1))
+  };
+
+  return out;
 }
 
 // flattenTree(tree): every value, depth-first, parent before children.
 //   1 ─┬─ 2 ── 4
 //      └─ 3          -> [1, 2, 4, 3]
-export function flattenTree(tree: any): any {
-  throw new Error('TODO: implement flattenTree');
+export function flattenTree<T>(tree: Tree<T>): T[] {
+  const out: T[] = [tree.value];
+  for (const child of tree.children) {
+    out.push(...flattenTree(child));
+  }
+  return out;
 }
 
 // ── Part 5 · A registry whose type grows ────────────────────────────
