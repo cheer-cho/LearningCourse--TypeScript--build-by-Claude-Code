@@ -82,8 +82,8 @@ export function construct<
 //     -> { readonly env: 'prod'; readonly port: 8080;
 //          readonly tags: readonly ['a', 'b'] }
 // Only objects are accepted: defineConfig('prod') is a compile error.
-export function defineConfig(config: any): any {
-  throw new Error('TODO: implement defineConfig');
+export function defineConfig<const T extends Record<string, unknown>>(config: T): T {
+  return Object.freeze(config);
 }
 
 // ── Part 4 · Recursive generic types ────────────────────────────────
