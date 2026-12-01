@@ -123,3 +123,4 @@ with a caption, a comparison table, and gotchas.
 | 07 | `07-generics/cp__static-factory.md` | static factory on a generic class: statics can't see `T` (TS2302), declare `<U>`, return `new` |
 | 07 | `07-generics/cp__source-sink.md` | what Source/Sink are (tap vs drain), real examples, why `{ read }` beats a plain value, where mapSource/contramapSink fit |
 | 07 | `07-generics/cp__construct.md` | passing a class as a value; use cases; a constructor carries two facts (instance type + args tuple); loose `any[]` version misses bad args |
+| 07 | `07-generics/cp__growing-registry.md` | a type parameter as a growing receipt: `{}` → `& { k: V }`, why immutability is required, `keyof {}` is `never`, `Record<string, never>` trap |
