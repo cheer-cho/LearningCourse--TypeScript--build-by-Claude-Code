@@ -139,20 +139,25 @@ export function flattenTree<T>(tree: Tree<T>): T[] {
 // Think about it: what does the type parameter of `Registry.create()`'s
 // result look like, given it has no keys yet? And how does register()
 // describe "the old keys PLUS this one"?
-export class Registry<S> {
-  static create(): any {
-    throw new Error('TODO: implement create');
+export class Registry<S extends object> {
+  private constructor(private readonly entries: S) { }
+  static create(): Registry<Record<never, never>> {
+    return new Registry({});
   }
 
-  register(key: any, value: any): any {
-    throw new Error('TODO: implement register');
+  register<K extends string, V>(
+    key: K,
+    value: V
+  ): Registry<S & Record<K, V>> {
+    const added = { [key]: value } as Record<K, V>;
+    return new Registry({ ...this.entries, ...added });
   }
 
-  get(key: any): any {
-    throw new Error('TODO: implement get');
+  get<K extends keyof S>(key: K): S[K] {
+    return this.entries[key];
   }
 
-  keys(): any {
-    throw new Error('TODO: implement keys');
+  keys(): string[] {
+    return Object.keys(this.entries);
   }
 }
