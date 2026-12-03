@@ -228,3 +228,24 @@ See `playground/07-generics/cp__guard-overload.md`.
 **Status:** understood after the solution was explained. Quiz target: "why does
 the guard overload go first?" and "what breaks if you delete the
 overload that matches the implementation?"
+
+## 2026-12-03 — 08/ex01 (keyof, typeof)
+
+**Mistake 1:** Wrote `type Point = { … }` by hand, then built `PointKey`
+and `LabelType` from it. The exercise asks to *derive* them from the
+`point` value. A copy drifts: the hand-written `0: string; 1: number`
+already disagreed with `point`. Also edited the given `point`
+(added `as const` and extra keys), which changes what the tests expect.
+**Correction:** `typeof point` is the source of truth. Build every type
+from it. Don't edit given values; experiment in `playground/`.
+**Mistake 2:** `keysOf<T extends Record<string, unknown>, K extends keyof T>(obj: T): K[]`
+returning `Object.keys(obj)`. Three problems: `K` is used once, so the
+caller can pick `K = 'x'` (07 "Smells"); `Record<string, unknown>` rejects
+interfaces (TS2345, no index signature); `Object.keys` returns `string[]`
+on purpose (TS2322, LESSON 08 "How it shows up at runtime").
+**Status (later the same day):** mistake 2 fixed (`T extends object`, `as Array<keyof T>`;
+return type now written too). Mistake 1 fixed after three hints, with
+a detour: `keyof typeof point['label']` (an extra `keyof` gave `keyof string`).
+All 5 tests pass. Quiz
+target: "why does `Object.keys` return `string[]`, not `(keyof T)[]`?" and
+"what goes stale if `point` gains a `z`?"

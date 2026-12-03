@@ -121,3 +121,5 @@ with a caption, a comparison table, and gotchas.
 | 07 | `07-generics/cp__callback-key.md` | key name (`K extends keyof T`) vs key function (`(item: T) => K`); constrain the return |
 | 07 | `07-generics/cp__guard-overload.md` | overloads that react to a type guard: `item is S` overload first, plain `boolean` second |
 | 07 | `07-generics/cp__static-factory.md` | static factory on a generic class: statics can't see `T` (TS2302), declare `<U>`, return `new` |
+| 08 | `08-type-system-deep-dive/lesson__typeof-cart-ctor.md` | reading `typeof Cart = { new (): Cart }`: construct signature, statics, TS2741, TS2348 |
+| 08 | `08-type-system-deep-dive/ex01__index-by-number.md` | `T[number]` indexes with a key type: a union key gives a union of elements |
