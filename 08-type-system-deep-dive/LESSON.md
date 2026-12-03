@@ -120,9 +120,24 @@ const k1: InvoiceKey = 'total'           // ✅
 const k2: InvoiceKey = 'amount'
 ```
 
-Index signatures widen the answer — a number is a valid key for a
-string-keyed object, so `keyof` says `string | number`. `keyof any` is
-"anything usable as a key".
+**What's an index signature?** Sometimes you don't know the key names in
+advance, such as a score per player. An index signature describes the keys
+by their *type* instead of by name. Read `[name: string]: number` as "any
+string key maps to a number". The `name` part is only a label.
+
+```ts
+type Scores = { [name: string]: number }
+
+const scores: Scores = { ada: 90, alan: 72 }   // ✅ any string key works
+scores.grace = 85                              // ✅ new keys are fine too
+// ❌ error TS2322: Type 'string' is not assignable to type 'number'.
+scores.linus = 'high'
+```
+
+Index signatures widen the answer. With no names to list, `keyof` can only
+give the key *type*. A number is also a valid key for a string-keyed object,
+because JavaScript turns `obj[1]` into `obj['1']`. So `keyof` says
+`string | number`. `keyof any` is "anything usable as a key".
 
 ```ts
 type ByName = { [name: string]: number }
