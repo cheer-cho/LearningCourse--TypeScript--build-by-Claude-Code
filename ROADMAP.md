@@ -58,7 +58,7 @@ preparation, everything after it is application.*
 - [x] Exercises ex01–ex08
 - [x] ✦ Checkpoint 7 passed
 - [x] ✦ Bonus Checkpoint 7b passed (applied: precise collection toolkit)
-- [ ] ✦ Bonus Checkpoint 7c passed (expert: variance, constructors, `const T`, recursion, growing types)
+- [x] ✦ Bonus Checkpoint 7c passed (expert: variance, constructors, `const T`, recursion, growing types)
 
 ### 08 — Type System Deep-Dive
 - [ ] Lesson read
