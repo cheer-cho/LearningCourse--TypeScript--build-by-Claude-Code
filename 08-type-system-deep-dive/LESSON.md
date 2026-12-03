@@ -29,23 +29,62 @@ form validators, ORMs, routers) is assembled from just these pieces.
 
 ## The four primitives
 
+Type-level code has four building blocks. Each one matches something you
+already do in ordinary code:
+
+| Primitive | What it does | Value-level twin |
+| --- | --- | --- |
+| Type queries — `keyof`, `typeof`, `T['k']` | Read information out of an existing type | Reading a variable or property |
+| Conditional types — `T extends U ? X : Y` | Pick one type or another | `if` / ternary |
+| `infer` | Capture part of a type that matched | Destructuring |
+| Mapped types — `[K in keyof T]` | Transform every property | `for` loop / `.map()` |
+
+Everything else in this module is one of those four used in a special way.
+The diagram shows which primitive each feature grows out of.
+
 ```mermaid
 flowchart TD
-    Q["Type queries<br/>keyof · typeof · T['k']"] --> C["Conditional types<br/>T extends U ? X : Y"]
-    Q --> M["Mapped types<br/>[K in keyof T]"]
-    C --> I["infer<br/>capture part of a match"]
-    C --> D["Distribution<br/>one check per union member"]
-    M --> R["Key remapping<br/>[K in keyof T as ...]"]
-    I --> TL["Template literal types<br/>parse and build strings"]
-    R --> TL
-    TL --> REC["Recursive types<br/>an alias that calls itself"]
-    I --> REC
-    REC --> B["Every built-in utility<br/>Partial · Pick · ReturnType · Awaited ..."]
+    subgraph P["Layer 1 — the four primitives"]
+        Q["Type queries<br/>keyof · typeof · T['k']"]
+        C["Conditional types<br/>T extends U ? X : Y"]
+        I["infer<br/>capture part of a match"]
+        M["Mapped types<br/>[K in keyof T]"]
+    end
+
+    subgraph F["Layer 2 — features built on them"]
+        D["Distribution<br/>one check per union member"]
+        R["Key remapping<br/>[K in keyof T as ...]"]
+        TL["Template literal types<br/>parse and build strings"]
+        REC["Recursive types<br/>an alias that calls itself"]
+    end
+
+    B["Layer 3 — every built-in utility<br/>Partial · Pick · ReturnType · Awaited ..."]
+
+    C -- "only works inside" --- I
+    C -- "given a union, it" --> D
+    M -- "plus renaming keys" --> R
+    I -- "applied to strings" --> TL
+    C -- "plus calling itself" --> REC
+    Q -- "supplies the keys for" --> M
+    F -- "combine into" --> B
+    P -- "combine into" --> B
 ```
 
-*What to notice: there is no primitive past the top four boxes — every
-utility type, however scary, is a combination of a query, a conditional,
-`infer`, and a mapped type.*
+*Read the diagram top to bottom: Layer 1 holds the only four primitives.
+Each Layer 2 box is a primitive used in a special way, and each arrow names
+how. Layer 3 is the payoff: `Partial`, `ReturnType` and every other built-in
+is just Layer 1 and Layer 2 pieces combined, with nothing new.*
+
+For example, two built-ins rebuilt from nothing but the primitives:
+
+```ts
+type MyPartial<T> = { [K in keyof T]?: T[K] }                         // query + mapped
+type MyReturnType<F> = F extends (...args: never[]) => infer R ? R : never  // conditional + infer
+
+type User = { name: string; age: number }
+const draft: MyPartial<User> = { name: 'Ada' }                        // age may be left out
+const out: MyReturnType<() => number> = 42
+```
 
 ## Minimal syntax
 
